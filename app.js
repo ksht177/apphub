@@ -6,8 +6,9 @@ function esc(s) {
     ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '"', "'": '&#39;' }[c]));
 }
 
-// 核心：拼 GitHub Release 最新版直链（无需 API，不吃限流）
+// 核心：优先用清单里写死的 url（审核发布后写入），没有则回退 GitHub Release 最新版直链
 function dlUrl(a) {
+  if (a.url) return a.url;
   return `https://github.com/${a.repo}/releases/latest/download/${a.asset}`;
 }
 
@@ -69,7 +70,7 @@ function render() {
       </div>
       <div class="card-actions">
         <a class="btn btn-primary" href="${esc(dlUrl(a))}">⬇ 下载最新版</a>
-        <a class="btn" href="https://github.com/${esc(a.repo)}" target="_blank" rel="noopener">仓库</a>
+        ${a.repo ? `<a class="btn" href="https://github.com/${esc(a.repo)}" target="_blank" rel="noopener">仓库</a>` : ''}
         <button class="btn" onclick="copyLink('${esc(dlUrl(a))}')">复制链接</button>
       </div>
     </div>`).join('');
