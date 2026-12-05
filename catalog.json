@@ -1,7 +1,7 @@
 {
   "version": 1,
   "name": "AppHub 软件库",
-  "updated": "2025-11-22",
+  "updated": "",
   "_说明": "每个应用指向一个 GitHub 仓库的 Release。上传者必须固定资产文件名（如 app-release.apk），客户端通过 /releases/latest/download/文件名 永远下载最新版，本清单无需因版本更新而改动。",
   "apps": [
     {
@@ -12,9 +12,28 @@
       "repo": "your-username/demo-app",
       "asset": "app-release.apk",
       "platform": "android",
-      "tags": ["示例", "工具"],
+      "tags": [
+        "示例",
+        "工具"
+      ],
       "icon": "",
       "homepage": ""
+    },
+    {
+      "id": "apphub",
+      "name": "AppHub 软件库",
+      "author": "",
+      "desc": "基于 GitHub 的开源软件商店客户端，支持浏览、搜索、下载安装，以及上传安装包申请上架（经审核后公开）。",
+      "version": "1.0",
+      "platform": "android",
+      "tags": [
+        "工具",
+        "商店"
+      ],
+      "icon": "",
+      "sha256": "7dfcc27932e703f22eaa6cd125c95e5ac850928efeeeb558cb45b7f193cba33b",
+      "url": "https://github.com/ksht177/apphub/releases/download/sub-1796433319076/AppHub-v1.0.apk",
+      "repo": "ksht177/apphub"
     }
   ]
 }
